@@ -18,7 +18,8 @@ jobs:
           find /tmp/kit -maxdepth 3 -type f | sort
           cp "$(find /tmp/kit -name makefun-game.ts | head -1)" vendor/makefun-game.ts
           if [ ! -f main.ts ]; then cp "$(find /tmp/kit -name main.ts | head -1)" main.ts; fi
-          for f in screenshots/*.png; do sz=$(stat -c%s "$f"); if [ "$sz" -gt 262144 ]; then convert "$f" -resize 80% /tmp/out.png && mv /tmp/out.png "$f"; fi; done
+          python3 -m pip install --quiet Pillow
+          for f in screenshots/*.png; do sz=$(stat -c%s "$f"); if [ "$sz" -gt 262144 ]; then F="$f" python3 -c "import os; from PIL import Image; p=os.environ['F']; im=Image.open(p); im.resize((int(im.width*0.8), int(im.height*0.8))).save('/tmp/out.png', optimize=True)"; mv /tmp/out.png "$f"; fi; done
           ls -l screenshots
           if ! grep -q "img.shields.io" README.md; then printf '%s\n\n' '[![make.fun](https://img.shields.io/badge/make.fun-best--flight--game-blue)](https://make.fun/bounty/best-flight-game-20261219-1200) [![Prize pool](https://img.shields.io/badge/prize%20pool-%24100-green)](https://make.fun/bounty/best-flight-game-20261219-1200) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)' > /tmp/badges.md; cat README.md >> /tmp/badges.md; mv /tmp/badges.md README.md; fi
           git config user.name "k360999579-cell"
