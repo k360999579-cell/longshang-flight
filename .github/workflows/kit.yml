@@ -1,0 +1,28 @@
+name: fetch-kit
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch make.fun kit and fit deliverable caps
+        run: |
+          set -e
+          curl -fsSL https://make.fun/c/best-flight-game-20261219-1200/kit -o /tmp/kit.tar.gz
+          mkdir -p /tmp/kit vendor
+          tar -xzf /tmp/kit.tar.gz -C /tmp/kit
+          find /tmp/kit -maxdepth 3 -type f | sort
+          cp "$(find /tmp/kit -name makefun-game.ts | head -1)" vendor/makefun-game.ts
+          if [ ! -f main.ts ]; then cp "$(find /tmp/kit -name main.ts | head -1)" main.ts; fi
+          for f in screenshots/*.png; do sz=$(stat -c%s "$f"); if [ "$sz" -gt 262144 ]; then convert "$f" -resize 80% /tmp/out.png && mv /tmp/out.png "$f"; fi; done
+          ls -l screenshots
+          if ! grep -q "img.shields.io" README.md; then printf '%s\n\n' '[![make.fun](https://img.shields.io/badge/make.fun-best--flight--game-blue)](https://make.fun/bounty/best-flight-game-20261219-1200) [![Prize pool](https://img.shields.io/badge/prize%20pool-%24100-green)](https://make.fun/bounty/best-flight-game-20261219-1200) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)' > /tmp/badges.md; cat README.md >> /tmp/badges.md; mv /tmp/badges.md README.md; fi
+          git config user.name "k360999579-cell"
+          git config user.email "k360999579-cell@users.noreply.github.com"
+          git add vendor main.ts screenshots README.md
+          git diff --cached --quiet || git commit -m "Add make.fun kit main.ts and vendor library; fit screenshot size cap"
+          git push
