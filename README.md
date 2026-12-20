@@ -1,3 +1,5 @@
+[![make.fun](https://img.shields.io/badge/make.fun-best--flight--game-blue)](https://make.fun/bounty/best-flight-game-20261219-1200) [![Prize pool](https://img.shields.io/badge/prize%20pool-%24100-green)](https://make.fun/bounty/best-flight-game-20261219-1200) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 # Loess Ridge Flight — 陇上飞行
 A complete original flight game in one static HTML file (game/index.html), no network requests, keyboard + mouse.
 Chase view over terraced loess ridges, a Yellow River bend and cave villages at dawn. Thread 8 red paper-cut rings, then lower the gear (G) and land on the Longshang strip.
